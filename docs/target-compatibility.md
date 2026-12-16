@@ -229,7 +229,7 @@ On GLSL and VK targets loop unrolling uses the [GL_EXT_control_flow_attributes](
 
 Metal Shading Language does not support loop unrolling.
 
-Slang does have a cross target mechanism to unroll loops - the `[ForceUnroll]` attribute, which unrolls the loop within Slang itself and so does not depend on downstream compiler support. The compile-time `for` statement (described in `Compile-Time For Statement` in the [statements](language-reference/06-statements.md) section) achieves the same effect, but it is deprecated as of Slang 2025 and removed in Slang 202c - prefer `[ForceUnroll]`.
+Slang does have a cross target mechanism to unroll loops - the `[ForceUnroll]` attribute, which unrolls the loop within Slang itself and so does not depend on downstream compiler support. The compile-time `for` statement (described in `Compile-Time For Statement` in the [statements](language-reference/statements.md) section) achieves the same effect, but it is deprecated as of Slang 2025 and removed in Slang 202c - prefer `[ForceUnroll]`.
 
 <a id="rwbuffer-atomics"></a>
 
