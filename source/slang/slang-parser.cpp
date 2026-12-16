@@ -6968,7 +6968,6 @@ Stmt* parseCompileTimeForStmt(Parser* parser, SourceLoc forLoc)
 
     // Even if compile-time `$for` is removed in Slang 202c, we still parse
     // it to keep the diagnostics output sane.
-
     parser->ReadToken("for");
     parser->ReadToken(TokenType::LParent);
 
