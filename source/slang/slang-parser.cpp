@@ -6947,13 +6947,27 @@ static bool peekTypeName(Parser* parser)
     return isTypeName(parser, name);
 }
 
-Stmt* parseCompileTimeForStmt(Parser* parser)
+Stmt* parseCompileTimeForStmt(Parser* parser, SourceLoc forLoc)
 {
     ScopeDecl* scopeDecl = parser->astBuilder->create<ScopeDecl>();
     CompileTimeForStmt* stmt = parser->astBuilder->create<CompileTimeForStmt>();
     stmt->scopeDecl = scopeDecl;
 
+    if (auto currentModule = parser->getCurrentModuleDecl())
+    {
+        if (currentModule->languageVersion >= SLANG_LANGUAGE_VERSION_202C)
+        {
+            parser->sink->diagnose(Diagnostics::RemovedCompileTimeFor{.location = forLoc});
+        }
+        else if (currentModule->languageVersion >= SLANG_LANGUAGE_VERSION_2025)
+        {
+            parser->sink->diagnose(Diagnostics::DeprecatedCompileTimeFor{.location = forLoc});
+        }
+        // note: no diagnostics before Slang version 2025
+    }
 
+    // Even if compile-time `$for` is removed in Slang 202c, we still parse
+    // it to keep the diagnostics output sane.
     parser->ReadToken("for");
     parser->ReadToken(TokenType::LParent);
 
@@ -6995,10 +7009,11 @@ Stmt* parseCompileTimeForStmt(Parser* parser)
 
 Stmt* parseCompileTimeStmt(Parser* parser)
 {
+    SourceLoc forLoc = parser->tokenReader.peekLoc();
     parser->ReadToken(TokenType::Dollar);
     if (parser->LookAheadToken("for"))
     {
-        return parseCompileTimeForStmt(parser);
+        return parseCompileTimeForStmt(parser, forLoc);
     }
     else
     {

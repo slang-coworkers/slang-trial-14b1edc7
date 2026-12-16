@@ -1037,6 +1037,26 @@ err(
     span { loc = "location", message = "an extension's generic parameter '~name:Name' is inferred from its target, so it cannot have a default value" }
 )
 
+warning(
+    "deprecated-compile-time-for",
+    20105,
+    "compile-time `$for` is deprecated",
+    span {
+        loc = "location",
+        message = "compile-time `$for` is deprecated and will be removed in Slang 202c; use `[ForceUnroll]` on a `for` loop instead"
+    }
+)
+
+err(
+    "removed-compile-time-for",
+    20106,
+    "compile-time `$for` has been removed",
+    span {
+        loc = "location",
+        message = "compile-time `$for` has been removed in Slang 202c; use `[ForceUnroll]` on a `for` loop instead"
+    }
+)
+
 err(
     "decl-not-allowed",
     30102,
